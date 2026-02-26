@@ -42,3 +42,9 @@ run:
 # Докер
 .docker-up:
 	@cd dev && docker compose up
+
+
+# Создание миграций
+# Usage: make migrate-add name=migration_name
+migrate-add:
+	goose -dir ./internal/app/migrations create $(name) sql
